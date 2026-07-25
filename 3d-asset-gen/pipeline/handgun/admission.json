@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "side",
+    "sourcePath": "/home/user/inflow/3d-asset-gen/references/handgun/hipower-side.png",
+    "width": 888,
+    "height": 592,
+    "foregroundCoverage": 0.3315,
+    "largestComponentFraction": 0.9991,
+    "pHash": 16949181520277451922,
+    "duplicateOfHash": null
+  }
+}

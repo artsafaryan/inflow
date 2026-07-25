@@ -1,0 +1,4 @@
+[
+  {"id": "overall-silhouette", "score": 0.9,
+   "notes": "Traced-profile frame + slide box reproduce the reference silhouette: guard loop with through-hole, grip rake, short dust cover, tang/hammer massing, lanyard lump. Tier-1 IoU 0.948."}
+]

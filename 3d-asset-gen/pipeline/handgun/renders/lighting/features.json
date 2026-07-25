@@ -1,0 +1,4 @@
+[
+  {"id": "studio-lighting-parity", "score": 0.78,
+   "notes": "Factory-embedded rig (key/fill/rim + hemisphere from lightingFromPhoto) with ACES tone mapping reproduces the reference's soft even studio exposure: no clipped highlights on steel, shadow side only slightly darker, white background parity. Contact shadow available via ?shadow=1 beauty mode."}
+]

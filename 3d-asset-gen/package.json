@@ -1,0 +1,23 @@
+{
+  "name": "3d-asset-gen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Procedural 3D asset generation from reference images (img2threejs pipeline) with GLB export",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "render": "node scripts/render.mjs",
+    "export-glb": "node scripts/render.mjs --export-glb"
+  },
+  "dependencies": {
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.178.0",
+    "playwright-core": "^1.54.0",
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"id": "action-hierarchy", "score": 0.8,
+   "notes": "root.userData.sculptRuntime exposes nodes, meshes, sockets, colliders, destructionGroups. Live-scene check confirms animation pivots: Slide (recoil-slide), trigger (trigger-pull), hammer (hammer-fall), thumb safety (safety-toggle). Sockets on root: muzzle-bore, mag-release-bore, lanyard-boss, grip-screw-boss."}
+]

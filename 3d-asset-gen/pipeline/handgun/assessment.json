@@ -1,0 +1,453 @@
+{
+  "targetName": "Hi-Power Handgun",
+  "sourceImage": "/home/user/inflow/3d-asset-gen/references/handgun/hipower-side.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "hard-surface-mechanical-handheld",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "rectilinear-prismatic",
+        "filleted-edges",
+        "extruded-profile",
+        "revolved-cylinder"
+      ],
+      "structureKind": [
+        "assembly-of-rigid-parts",
+        "sliding-rail-pair",
+        "pivoting-levers"
+      ],
+      "motionPotential": [
+        "slide-recoil-translation",
+        "hammer-pivot",
+        "trigger-pivot",
+        "safety-lever-pivot",
+        "magazine-eject"
+      ],
+      "materialFamilies": [
+        "blued-carbon-steel",
+        "checkered-polymer-grip",
+        "worn-bright-steel-edges"
+      ],
+      "notes": "Browning Hi-Power pattern service pistol, left side profile on white background. Two stacked prismatic volumes (full-length slide over short-dust-cover frame), raked grip with checkered panels, lanyard ring at butt. Solid curved trigger, low fixed sights, spur hammer, long slide-stop lever. Visible holster wear (bright edges) on blued steel."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 3,
+        "componentCount": 3,
+        "hierarchyDepth": 3,
+        "repetitionDensity": 2,
+        "materialLayerCount": 2,
+        "localDetailDensity": 3,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 3
+      },
+      "estimatedCounts": {
+        "macroComponents": 3,
+        "mesoComponents": 12,
+        "microFeatureGroups": 6,
+        "materialLayers": 3,
+        "repetitionSystems": 2
+      },
+      "reasoning": [
+        "Silhouette: slide/frame stack, raked grip, guard loop negative space, hammer spur, lanyard ring pigtail at butt.",
+        "Meso parts: slide, frame, grip panels, trigger guard, trigger, hammer, thumb safety, slide stop, mag release, sights, barrel muzzle, lanyard ring.",
+        "Repetition: rear slide cocking serrations; grip panel checkering field.",
+        "Single left view: right side, top, underside unobserved -> mirrored inference at reduced confidence."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "spur-hammer",
+          "zone": "r1c2",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "hammer"
+          },
+          "description": "Spur hammer at rear tang, spur reaching nearly slide-top height"
+        },
+        {
+          "id": "lanyard-ring",
+          "zone": "r2c2",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "lanyard-ring"
+          },
+          "description": "Free-hanging lanyard ring at left rear butt corner"
+        },
+        {
+          "id": "solid-curved-trigger",
+          "zone": "r1c1",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "trigger"
+          },
+          "description": "Solid curved trigger blade (no lightening holes) deep in guard loop"
+        },
+        {
+          "id": "fixed-rear-sight",
+          "zone": "r0c2",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "rear-sight"
+          },
+          "description": "Low fixed notch rear sight block at slide rear"
+        },
+        {
+          "id": "front-sight-blade",
+          "zone": "r0c0",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "front-sight"
+          },
+          "description": "Small front sight blade at muzzle end of slide top"
+        },
+        {
+          "id": "slide-serrations",
+          "zone": "r0c2",
+          "kind": "groove",
+          "mapsTo": {
+            "ref": "serration-cavities"
+          },
+          "description": "Vertical cocking serration band at rear of slide"
+        },
+        {
+          "id": "engraving-band",
+          "zone": "r0c1",
+          "kind": "linework",
+          "mapsTo": {
+            "ref": "engraving-band"
+          },
+          "description": "Rollmark text band along slide left flat, partially legible"
+        },
+        {
+          "id": "checkered-grip-panel",
+          "zone": "r1c2",
+          "kind": "ridge",
+          "mapsTo": {
+            "ref": "grip-panel-left"
+          },
+          "description": "Black checkered polymer grip panel following grip rake"
+        },
+        {
+          "id": "grip-screws",
+          "zone": "r1c2",
+          "kind": "fastener",
+          "mapsTo": {
+            "ref": "bright-steel"
+          },
+          "description": "Single bright grip screw per panel, upper area"
+        },
+        {
+          "id": "mag-release-button",
+          "zone": "r1c1",
+          "kind": "bevel",
+          "mapsTo": {
+            "ref": "mag-release"
+          },
+          "description": "Round magazine release button aft of trigger guard"
+        },
+        {
+          "id": "slide-stop-lever",
+          "zone": "r1c1",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "slide-stop"
+          },
+          "description": "Long slide stop lever spanning above trigger guard"
+        },
+        {
+          "id": "thumb-safety-lever",
+          "zone": "r1c2",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "thumb-safety"
+          },
+          "description": "Small thumb safety lever at rear frame below slide"
+        },
+        {
+          "id": "trigger-guard-loop",
+          "zone": "r1c1",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "trigger-guard"
+          },
+          "description": "Rounded closed trigger guard loop with strong negative space"
+        },
+        {
+          "id": "muzzle-crown",
+          "zone": "r1c0",
+          "kind": "hole",
+          "mapsTo": {
+            "ref": "barrel-muzzle"
+          },
+          "description": "Barrel muzzle face visible in slide nose"
+        },
+        {
+          "id": "frame-dust-cover",
+          "zone": "r1c0",
+          "kind": "contour",
+          "mapsTo": {
+            "ref": "frame-dust-cover"
+          },
+          "description": "Short frame dust cover under slide, front half of slide is slide-only"
+        },
+        {
+          "id": "edge-wear",
+          "zone": "r0c1",
+          "kind": "scratch",
+          "mapsTo": {
+            "ref": "edge-wear"
+          },
+          "description": "Bright holster wear on slide edges, muzzle, and control levers"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "/home/user/inflow/3d-asset-gen/references/handgun/hipower-side.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "M1911 Handgun pistol slide frame trigger guard grip checkering hammer sights metal bluing roughness",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": [
+      {
+        "record_id": "core.shader-mapping-boxgeometry-slides-receivers-grips",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.rendering_shader_mapping[5]",
+        "score": 15.928243227204,
+        "snippets": [
+          "... \u00c1nh x\u1ea1 t\u1edbi c\u00e1c c\u1ee5m l\u1eafp r\u00e1p h\u00ecnh ch\u1eef nh\u1eadt/kh\u1ed1i. Recognition cues: Flat-faced, roughly rectangular volume (pistol slide, receiver/frame, grip, panel) D\u1ea5u hi\u1ec7u nh\u1eadn di\u1ec7n: Kh\u1ed1i g\u1ea7n ch\u1eef nh\u1eadt v\u1edbi c\u00e1c m\u1eb7t ph\u1eb3ng (kh\u00f3a n\u00f2ng s\u00fang l\u1ee5c, ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.rendering_shader_mapping[5]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.shader-mapping-torusgeometry-rings-loops",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.rendering_shader_mapping[8]",
+        "score": 7.964121613602,
+        "snippets": [
+          "... h\u00ecnh v\u00f2ng tr\u00f2n ki\u1ec3u donut. Recognition cues: Circular loop feature \u2014 bayonet handle ring, finger loop on a Talon knife, trigger guard loop, carrying handle D\u1ea5u hi\u1ec7u nh\u1eadn di\u1ec7n: Chi ti\u1ebft v\u00f2ng tr\u00f2n \u2014 v\u00f2ng c\u00e1n l\u01b0\u1ee1i l\u00ea, v\u00f2ng ng\u00f3n tay tr\u00ean dao ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.rendering_shader_mapping[8]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.description-pbr-vocabulary-caption-calibration",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[7]",
+        "score": 4.482752823332,
+        "snippets": [
+          "Embedding a technical material-attribute block (Albedo, Metalness, Roughness, Normals) with measured reflectance ranges directly into the structured description, not just prose. Nh\u00fang m\u1ed9t kh\u1ed1i thu\u1ed9c t\u00ednh v\u1eadt li\u1ec7u k\u1ef9 thu\u1eadt (Albedo, Metalness, ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[7]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  }
+}

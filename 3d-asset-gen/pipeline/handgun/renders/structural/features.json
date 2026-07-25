@@ -1,0 +1,4 @@
+[
+  {"id": "slide-frame-architecture", "score": 0.85,
+   "notes": "Slide box rides the traced frame correctly; guard torus now hugs the traced loop; grip panels sit inside frame silhouette with a small step at the rear edge; trigger visible inside guard negative space."}
+]
